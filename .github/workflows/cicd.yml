@@ -33,7 +33,9 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           mvn sonar:sonar \
-            -Dsonar.projectKey=myapp
+            -Dsonar.projectKey="in.reyaz:myapp" \
+            -Dsonar.host.url="$SONAR_HOST_URL" \
+            -Dsonar.token="$SONAR_TOKEN"
 
       # 5. Upload WAR artifact
       - name: Upload WAR artifact
