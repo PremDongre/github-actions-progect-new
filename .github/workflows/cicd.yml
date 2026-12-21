@@ -68,3 +68,4 @@ jobs:
           curl -f -u "$TOMCAT_USER:$TOMCAT_PASSWORD" \
             --upload-file "$WAR_FILE" \
             "$TOMCAT_HOST/manager/text/deploy?path=/myapp&update=true"
+
