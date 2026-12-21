@@ -30,16 +30,34 @@ jobs:
       - name: Build with Maven
         run: mvn clean package -DskipTests
 
+      
       # 4. SonarQube Analysis
       - name: SonarQube Analysis
         env:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
+          echo "Checking SonarQube configuration..."
+
+          if [ -z "$SONAR_HOST_URL" ]; then
+            echo "ERROR: SONAR_HOST_URL secret is missing"
+            exit 1
+          fi
+
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "ERROR: SONAR_TOKEN secret is missing"
+            exit 1
+          fi
+
+          echo "SonarQube URL: $SONAR_HOST_URL"
+
+          curl -f "$SONAR_HOST_URL/api/server/version"
+
           mvn sonar:sonar \
             -Dsonar.projectKey=java-tomcat-project \
             -Dsonar.host.url="$SONAR_HOST_URL" \
             -Dsonar.token="$SONAR_TOKEN"
+
 
       # 5. Check WAR file
       - name: Verify WAR file
